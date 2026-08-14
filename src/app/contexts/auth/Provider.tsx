@@ -5,7 +5,13 @@ import { AuthProvider as AuthContext, AuthContextType } from "./context";
 import { User } from "@/@types/user";
 
 interface AuthAction {
-  type: "INITIALIZE" | "LOGIN_REQUEST" | "LOGIN_SUCCESS" | "LOGIN_ERROR" | "LOGOUT" | "SESSION_ESTABLISHED";
+  type:
+    | "INITIALIZE"
+    | "LOGIN_REQUEST"
+    | "LOGIN_SUCCESS"
+    | "LOGIN_ERROR"
+    | "LOGOUT"
+    | "SESSION_ESTABLISHED";
   payload?: Partial<AuthContextType>;
 }
 
@@ -74,7 +80,10 @@ const reducerHandlers: Record<
   }),
 };
 
-const reducer = (state: AuthContextType, action: AuthAction): AuthContextType => {
+const reducer = (
+  state: AuthContextType,
+  action: AuthAction,
+): AuthContextType => {
   const handler = reducerHandlers[action.type];
   return handler ? handler(state, action) : state;
 };
@@ -98,13 +107,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setSession(authToken);
           const userStr = window.sessionStorage.getItem("user");
           const user = userStr ? JSON.parse(userStr) : null;
-          dispatch({ type: "INITIALIZE", payload: { isAuthenticated: true, user } });
+          dispatch({
+            type: "INITIALIZE",
+            payload: { isAuthenticated: true, user },
+          });
         } else {
-          dispatch({ type: "INITIALIZE", payload: { isAuthenticated: false, user: null } });
+          dispatch({
+            type: "INITIALIZE",
+            payload: { isAuthenticated: false, user: null },
+          });
         }
       } catch (err) {
         console.error(err);
-        dispatch({ type: "INITIALIZE", payload: { isAuthenticated: false, user: null } });
+        dispatch({
+          type: "INITIALIZE",
+          payload: { isAuthenticated: false, user: null },
+        });
       }
     };
     init();
@@ -126,7 +144,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       // ✅ CHANGE #2 — companyId/companyName bhi destructure kiya
-      const { token, email, employeeId, department, roleId, roleName, employeeName, companyId, companyName } = result.data;
+      const {
+        token,
+        email,
+        employeeId,
+        department,
+        roleId,
+        roleName,
+        employeeName,
+        companyId,
+        companyName,
+      } = result.data;
 
       window.sessionStorage.setItem(PENDING_TOKEN_KEY, token);
       window.sessionStorage.setItem(PENDING_EMAIL_KEY, email);
@@ -149,7 +177,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
       });
     } catch (err: any) {
-      const message = err?.response?.data?.message || err.message || "Login failed";
+      const message =
+        err?.response?.data?.message || err.message || "Login failed";
       toasterrormsg(message);
       dispatch({ type: "LOGIN_ERROR", payload: { errorMessage: message } });
       throw err;
@@ -158,7 +187,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // STEP 2: company select/create hone ke baad final auth
   const completeAuth = (companyId: string) => {
-    const token = state.pendingToken || window.sessionStorage.getItem(PENDING_TOKEN_KEY);
+    const token =
+      state.pendingToken || window.sessionStorage.getItem(PENDING_TOKEN_KEY);
 
     if (!token) {
       toasterrormsg("Session expired. Please login again.");

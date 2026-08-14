@@ -8,7 +8,7 @@ export const baseNavigationObj: Record<string, NavigationTree> = {
   dashboards: {
     id: "dashboards",
     type: "item",
-    path: "/dashboards/home",
+    path: "/dashboards",
     title: "Dashboard",
     transKey: "nav.dashboards.dashboards",
     icon: "dashboards",

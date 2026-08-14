@@ -33,6 +33,7 @@ import { ElementType } from "react";
 import DashboardsIcon from "@/assets/dualicons/dashboards.svg?react";
 import FormsIcon from "@/assets/dualicons/forms.svg?react";
 import SettingIcon from "@/assets/dualicons/setting.svg?react";
+import PrimaryReport from "../pages/sale-manager/preport/primaryreport";
 
 export const navigationIcons: Record<string, ElementType> = {
   dashboards: DashboardsIcon,
@@ -109,4 +110,15 @@ export const navigationIcons: Record<string, ElementType> = {
   settings: SettingIcon,
   "settings.general": HiUserIcon,
   "settings.appearance": TbPalette,
+
+
+  PrimaryReport:ClipboardDocumentListIcon,
+
+  report:DocumentPlusIcon,
+
+  analysis:CubeTransparentIcon,
+
+  booking:ReceiptRefundIcon,
+
+  event:RectangleStackIcon,
 };

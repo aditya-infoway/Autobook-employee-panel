@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AutoBook Employee</string>
+    <string name="title_activity_main">AutoBook Employee</string>
+    <string name="package_name">com.autobook.employee</string>
+    <string name="custom_url_scheme">com.autobook.employee</string>
+</resources>

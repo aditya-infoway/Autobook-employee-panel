@@ -1,18 +1,21 @@
-import { useAuthContext } from "@/app/contexts/auth/context";
 import { securityNavigation } from "./segments/security";
 import { salesExecutiveNavigation } from "./segments/SaleExecutive";
+import { salesManagerNavigation } from "./segments/SaleManager";
 
 export function useNavigation() {
- const { user } = useAuthContext();
+  const roleId = Number(window.sessionStorage.getItem("roleId"));
 
- const roleId = Number(window.sessionStorage.getItem("roleId"));
+  switch (roleId) {
+    case 2:
+      return salesExecutiveNavigation;
 
- switch (roleId) {
-  case 2:
-   return salesExecutiveNavigation;
-  case 14:
-   return securityNavigation;
-  default:
-   return [];
- }
+    case 4:
+      return salesManagerNavigation;
+
+    case 14:
+      return securityNavigation;
+
+    default:
+      return [];
+  }
 }
