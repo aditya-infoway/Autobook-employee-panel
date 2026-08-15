@@ -26,14 +26,19 @@ import {
   CubeTransparentIcon,
   UsersIcon,
   IdentificationIcon,
-  UserGroupIcon
+  UserGroupIcon,
+  ArchiveBoxIcon,
+  ChartBarIcon,
+  WrenchScrewdriverIcon,
+  BookOpenIcon,
+  ArchiveBoxArrowDownIcon,
 } from "@heroicons/react/24/outline";
 import { ElementType } from "react";
 
 import DashboardsIcon from "@/assets/dualicons/dashboards.svg?react";
 import FormsIcon from "@/assets/dualicons/forms.svg?react";
 import SettingIcon from "@/assets/dualicons/setting.svg?react";
-import PrimaryReport from "../pages/sale-manager/preport/primaryreport";
+
 
 export const navigationIcons: Record<string, ElementType> = {
   dashboards: DashboardsIcon,
@@ -111,14 +116,35 @@ export const navigationIcons: Record<string, ElementType> = {
   "settings.general": HiUserIcon,
   "settings.appearance": TbPalette,
 
+  PrimaryReport: ClipboardDocumentListIcon,
 
-  PrimaryReport:ClipboardDocumentListIcon,
+  report: DocumentPlusIcon,
 
-  report:DocumentPlusIcon,
+  analysis: CubeTransparentIcon,
 
-  analysis:CubeTransparentIcon,
+  booking: ReceiptRefundIcon,
 
-  booking:ReceiptRefundIcon,
+  event: RectangleStackIcon,
 
-  event:RectangleStackIcon,
+  goodsControl: ArchiveBoxIcon,
+
+  salesMaster: ChartBarIcon,
+
+  accessoriesMaster: WrenchScrewdriverIcon,
+
+  cashbankRegister: BuildingLibraryIcon,
+
+  ledger: BookOpenIcon,
+
+  cashPayment: CurrencyRupeeIcon,
+
+  vehicleIncharge: IdentificationIcon,
+
+  bankPayment: BanknotesIcon,
+
+  vehicleVerify: CheckBadgeIcon,
+
+
+
+  purchaseInward:ArchiveBoxArrowDownIcon,
 };
