@@ -32,6 +32,7 @@ import {
   WrenchScrewdriverIcon,
   BookOpenIcon,
   ArchiveBoxArrowDownIcon,
+  
 } from "@heroicons/react/24/outline";
 import { ElementType } from "react";
 
@@ -144,7 +145,12 @@ export const navigationIcons: Record<string, ElementType> = {
 
   vehicleVerify: CheckBadgeIcon,
 
-
+allot:CubeTransparentIcon,
 
   purchaseInward:ArchiveBoxArrowDownIcon,
+
+  pending:ClockIcon,
+
+  register:ClipboardDocumentListIcon,
+  
 };

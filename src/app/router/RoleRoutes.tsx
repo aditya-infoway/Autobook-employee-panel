@@ -7,6 +7,9 @@ import { teleCallerRoutes } from "./teleCaller";
 import { AccountantRoutes } from "./Accountant";
 import { CashierRoutes } from "./Cashier";
 import { VehicleInchargeRoutes } from "./VehicleIncharge";
+import { AccessoriesManagerRoutes } from "./accessoriesManager";
+import { RtoRegisterRoutes } from "./RtoRegister";
+import { hsrpRoutes } from "./hsrp";
 
 export default function RoleRoutes() {
   const roleIdRaw = window.sessionStorage.getItem("roleId");
@@ -22,12 +25,18 @@ export default function RoleRoutes() {
           : roleId === 6
             ? AccountantRoutes
             : roleId === 7
-            ? CashierRoutes
-             : roleId === 8
-            ? VehicleInchargeRoutes
-            : roleId === 14
-              ? securityRoutes
-              : [];
+              ? CashierRoutes
+              : roleId === 8
+                ? VehicleInchargeRoutes
+                : roleId === 9
+                  ? AccessoriesManagerRoutes
+                  : roleId === 10
+                    ? RtoRegisterRoutes
+                    : roleId === 11
+                    ? hsrpRoutes
+                    : roleId === 14
+                      ? securityRoutes
+                      : [];
 
   return useRoutes(roleRoutes);
 }
